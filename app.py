@@ -11,16 +11,24 @@ st.set_page_config(page_title="TravelMate AI", page_icon="✈️", layout="wide"
 
 CSS = """
 <style>
-:root { --ink:#17233b; --muted:#6b7890; --accent:#2367d1; --panel:#f5f8fc; }
+:root { color-scheme: light; --ink:#17233b; --muted:#52647d; --accent:#2367d1; --panel:#f5f8fc; }
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { color:#17233b !important; }
 .block-container { padding-top: 1.6rem; max-width: 1180px; }
-[data-testid="stSidebar"] { background: #f4f7fb; border-right: 1px solid #e4eaf2; }
-.hero { padding: 1.5rem 1.7rem; border-radius: 20px; background: linear-gradient(120deg,#e8f2ff,#f7fbff); border:1px solid #dce9f8; margin-bottom:1rem; }
-.hero h1 { color:#17345d; margin:0; font-size:2rem; }
-.hero p { color:#52647d; margin:.4rem 0 0; }
+[data-testid="stSidebar"] { background: #f4f7fb !important; border-right: 1px solid #e4eaf2; }
+[data-testid="stSidebar"] * { color:#17233b !important; }
+.hero { padding: 1.5rem 1.7rem; border-radius: 20px; background: linear-gradient(120deg,#e8f2ff,#f7fbff); border:1px solid #dce9f8; margin-bottom:1rem; color:#17233b !important; }
+.hero h1 { color:#17345d !important; margin:0; font-size:2rem; }
+.hero p { color:#52647d !important; margin:.4rem 0 0; }
+.chat-user, .chat-ai { color:#17233b !important; font-size:1rem; line-height:1.6; }
+.chat-user *, .chat-ai * { color:#17233b !important; }
 .chat-user { background:#eaf2ff; padding: .9rem 1.1rem; border-radius:16px 16px 4px 16px; margin:.35rem 0 .8rem 18%; }
 .chat-ai { background:#f4f6f9; padding: .9rem 1.1rem; border-radius:16px 16px 16px 4px; margin:.35rem 18% .8rem 0; }
-.small-muted { color:#718096; font-size:.84rem; }
-.metric-card { background:white; border:1px solid #e6ebf2; padding:1rem; border-radius:14px; }
+[data-testid="stChatInput"] textarea, [data-testid="stTextInput"] input { color:#17233b !important; background:#ffffff !important; }
+[data-testid="stChatInput"] textarea::placeholder, [data-testid="stTextInput"] input::placeholder { color:#64748b !important; opacity:1 !important; }
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li, [data-testid="stMarkdownContainer"] td, [data-testid="stMarkdownContainer"] th { color:#17233b; }
+[data-testid="stStatusWidget"] { color:#17233b !important; }
+.small-muted { color:#52647d; font-size:.84rem; }
+.metric-card { background:white; color:#17233b; border:1px solid #e6ebf2; padding:1rem; border-radius:14px; }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -100,9 +108,9 @@ if not history:
 else:
     for item in history:
         role = item["role"]
-        cls = "chat-user" if role == "user" else "chat-ai"
-        label = "You" if role == "user" else "TravelMate AI"
-        st.markdown(f'<div class="{cls}"><b>{label}</b><br>{item["content"]}</div>', unsafe_allow_html=True)
+        avatar = "🙂" if role == "user" else "✈️"
+        with st.chat_message(role, avatar=avatar):
+            st.markdown(item["content"])
 
 prompt = st.session_state.pop("pending_prompt", None)
 typed = st.chat_input("Message TravelMate AI…")
