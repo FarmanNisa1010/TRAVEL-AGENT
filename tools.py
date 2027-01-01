@@ -104,8 +104,8 @@ class ItineraryInput(BaseModel):
     budget_pkr: int = Field(0, ge=0, description="Total trip budget in PKR; use 0 if unknown.")
     interests: str = Field("general sightseeing", description="Interests such as history, nature, food.")
     available_time: str = Field("09:00-18:00", description="Daily available time window.")
-    existing_itinerary: str = Field("", description="Existing plan to modify, if any.")
-    change_request: str = Field("", description="Requested changes to an existing plan, if any.")
+    existing_itinerary: str = Field(..., description="Existing itinerary text to revise. For a new trip, pass an empty string.")
+    change_request: str = Field(..., description="Requested changes to the existing itinerary. For a new trip, pass an empty string.")
 
 
 class ItineraryGeneratorTool(BaseTool):
