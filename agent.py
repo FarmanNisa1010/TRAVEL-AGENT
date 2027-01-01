@@ -80,6 +80,10 @@ def run_travel_agent(user_message: str, history: str, groq_api_key: str,
             "- Use Destination Search for current attractions, restaurants, or travel facts.\n"
             "- Use Weather Checker for weather questions or weather-sensitive advice.\n"
             "- Use Itinerary Generator for itinerary creation or modifications.\n"
+            "- When calling Itinerary Generator, ALWAYS provide every argument: destination, duration_days, budget_pkr, interests, available_time, existing_itinerary, and change_request.\n"
+            "- For a NEW trip, set existing_itinerary and change_request to empty strings; do not omit them.\n"
+            "- For a modification, provide both the existing plan and the requested changes.\n"
+            "- For multi-city travel planning, use Destination Search to research relevant places and practical transport/accommodation context before composing the itinerary.\n"
             "- Use one or more tools when relevant; do not fabricate tool results.\n"
             "- For a general question, answer directly and use search when current facts matter.\n"
             "- Include useful source URLs returned by search.\n"
@@ -111,8 +115,8 @@ def run_travel_agent(user_message: str, history: str, groq_api_key: str,
     answer = str(result)
     candidates = []
     for source in (user_message, answer):
-        for pattern in (r"\\b(?:to|in|around|near|visit)\\s+([A-Z][A-Za-z .'-]{2,35})",
-                        r"\\b([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){0,2})\\b"):
+        for pattern in (r"\b(?:to|in|around|near|visit)\s+([A-Z][A-Za-z .'-]{2,35})",
+                        r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b"):
             candidates.extend(m.group(1).strip(" .,!?:;") for m in __import__("re").finditer(pattern, source))
     excluded = {"TravelMate AI", "Day One", "Day Two", "Day Three", "PKR", "Gemini"}
     candidates = list(dict.fromkeys(x for x in candidates if x not in excluded))[:8]
